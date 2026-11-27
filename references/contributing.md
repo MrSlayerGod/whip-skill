@@ -56,6 +56,16 @@ approved most as they were. Where he commented or pushed his own commit, the les
   not the distance the point is seen from, so it could be in reach and not shown. He set
   `out.seeFrom = math.max(seeFrom or Config.InteractVisibleRange or 5.0, far)` (`server/runtime_points.lua`).
 
+**Keep WHIP's layout choices; change them only after asking.**
+- [#106](https://github.com/WHIPFX/whip_core/pull/106), changes requested (2026-11-23): moving notifications to the top
+  centre was refused: "We'd like to keep the notifications in the top-right corner." They sit under the objective cards
+  (`--obj-n`) and below the debug panel (`--dbg-h`), `html/css/ui.css` §1, and must keep doing that. A placement change
+  is a design decision: open an issue first.
+
+**A new command comes with its docs rows.**
+- [#76](https://github.com/WHIPFX/whip_core/pull/76), merged 2026-11-23: WLVF added the `docs.html` rows himself
+  (`b9a38bf`) for the Player Manager buttons and `/whip_heal`, `/whip_kill` beside `/whip_revive`.
+
 **UI: Enter belongs to the form; `background` resets the image.**
 - [#81](https://github.com/WHIPFX/whip_core/pull/81): Enter on a select opened the list, so a dialog whose first
   field is a select no longer submitted on Enter. Space, F4 and Alt+Down open it; Enter stays the form's

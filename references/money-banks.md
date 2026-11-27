@@ -52,6 +52,7 @@ Covers cash (banknote items), charging and paying players (receipts, refunds), m
 
 - Cash is ONE stackable item, key `cash` (`config.lua:174`): name `'Cash'`, `type = 'currency'`, `weight = 0.0001` (800,000 notes fill an 80 kg inventory), `stack = true`, `maxStack = 999999`, not usable, prop `prop_cash_pile_01`. The item amount is dollars. There are **no denominations**; only the inventory picture changes with the stack size: `< 100` broke, `< 1000` notes, `< 10000` fan, `< 50000` stack, `< 100000` stacks, `< 500000` tower, `>= 500000` pile.
 - There is no cash column on the character. `cash` on the player sheet and `GetPlayerCash(source)` count `cash` items in the slots of the player's pocket containers (`PlayerContainers`: main pockets and the accessory strip, whose slot 2 is "Money (cash or a wallet)"). Counting is in-slot only (`server/inventory.lua:1019`): notes inside a wallet item are not counted.
+- Since 1.4.0 (#55) a cash payment (`ChargePlayer` / `HoldMoney` with `method = 'cash'`) takes loose notes first, then the cash in wallets the player carries (pockets or strip). Check a price with `GetSpendableCash(source)` (loose notes plus wallet cash; `0, 'Player not loaded'`), not `GetPlayerCash` (loose notes only). Notes another character of the same player left in a wallet don't count while `Config.BlockOwnCharacterTransfers` is on.
 - `wallet` item: not stackable, 3 slots accepting `cash` and `id_card` (`server/items/wallet.lua`); no per-slot cap.
 - Internal cash methods (`WhipPlayer:addCash/removeCash`, not exports) write at once and push `whip_core:client:updateCash`. `addCash` never drops at the feet: if notes do not fit it fails (`'No room for the cash'`). `PayPlayer` falls back to dropping (see below).
 - Cash moving in or out logs on the activity log (`Log.gained` / `Log.lost`) with the reason and the calling resource.
@@ -315,7 +316,7 @@ With `Config.BlockOwnCharacterTransfers = true` (default), money cannot pass bet
 6. Use money holds, not charge-and-refund, for metered services.
 7. `PayPlayer` cash to an offline character fails; use `{ method = 'bank' }` or `'auto'` (auto picks bank when offline, except with an item `currency`).
 8. `PayPlayer` cash that does not fit drops at their feet (`placement = 'ground'`).
-9. `GetPlayerCash`/`ChargePlayer` count only banknotes in pocket slots, not notes inside a wallet item.
+9. `GetPlayerCash` counts only banknotes in pocket slots, not notes inside a wallet item; since 1.4.0 `ChargePlayer` with cash also takes wallet cash (see `GetSpendableCash`).
 10. Bank amounts must be whole and >= 1 (charge/pay allow 0); strings like `'10.5'` or `0` are refused, never rounded.
 11. Reads (`GetDefaultBankAccount`, `GetCharacterBankAccounts`, `GetBankTransactions`) hit the database every call: read when the player asks, not every frame. Use `GetBalance` (memory after first read) or `balanceChanged`.
 12. `CanUseBankAccount` checks the role only; a frozen account or the own-character rule can still refuse the actual move.

@@ -180,6 +180,7 @@ Every `HirePlayer` rule, nothing written (for a job offer that waits on acceptan
 
 ### UpdateJobRole(job, role, patch, opts?) — SERVER
 `patch = { name?, level?, permissions? }`; unnamed permissions keep their value, `false` removes one. Holders' account access follows. With `by`: `canManage`, role's current and new level below theirs, gains nothing they lack, and cannot leave the job without a level-100 role (`'The job needs a level 100 role: its owner holds it'`). (Without `by` the level-100 rule is not checked.)
+Send only the keys you change. `GetJobRoles` and `GetPlayerRole` return a role's stored permissions, including keys its resource no longer declares (they stay stored and count for nothing), and `UpdateJobRole` refuses any key the job does not know: `'"evidence_scan" is not a permission at this job'`. Writing back a role's whole list fails on such a role (checked in `jobs.lua` at `673026a`, 2026-11-20).
 
 ### DeleteJobRole(job, role, opts?) — SERVER
 Refused while anyone holds it: `'Move the people in that role to another role first'`. `by` checked as UpdateJobRole (including the level-100 rule).
@@ -763,3 +764,4 @@ Boot warning: if `ceil(Config.GroundItemStreamRange / GroundItemCellSize) * cell
 6. `types/client.lua:1354` `GetCurrentProperty` return type omits `key`, which the code returns (`client/properties.lua:773-774`) and the docs list.
 7. `types/server.lua:3570` says a property's `price` is "nothing is sold yet"; buying at the sign is implemented (`server/properties.lua:1988-2101`).
 8. `UpdateJobRole`/`DeleteJobRole`: the "no job without a level 100 role" rule is enforced only when `opts.by` is given (`jobs.lua:2216, 2238`); trusted calls can remove or demote the last level-100 role.
+9. Role reads return stored permission keys the job no longer declares, which `UpdateJobRole` then refuses (`roleRow` copies `role.permissions` as stored, `jobs.lua:1889`; `GetPlayerRole` returns the stored role, `jobs.lua:2283`).
