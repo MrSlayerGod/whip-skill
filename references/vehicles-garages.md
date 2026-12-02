@@ -382,6 +382,41 @@ URL (e.g. `https://cfx-nui-whip_media_previews/img/vehicles/sultan.webp`, or a p
 - Server `whip_core:vehicle:entered` fires on entering any seat of a WHIP car and again on a seat change (with `previousSeat`); `whip_core:vehicle:exited` on leaving (with `left = 'logout'|'dropped'` when leaving the game). The server only announces seats it can see the ped in.
 - `Config.BikeAutoHelmet = false`: no automatic helmet.
 
+### The seat engine (1.6.1+, `server/seats.lua`, `client/seat_kit.lua`) — SERVER
+One way to seat anyone: a player, one of WHIP's NPCs, or any ped. The server decides and checks the result in the
+world; the game that runs the ped moves it. Use these instead of `SetPedIntoVehicle` / `TaskEnterVehicle` for anyone
+WHIP should know about (an arrest, an escort, a taxi). Removed in 1.6.1: the client events
+`whip_core:client:seatInVehicle` and `whip_core:client:pullFromVehicle`.
+
+- **who:** a player's server id, `{ entity = ped }`, `{ netId = n }` or `{ npc = npcId }`.
+- **vehicle:** any vehicle reference, or `{ entity }` / `{ netId }` for any car, street cars included.
+- **seat:** -1 (driver) to 15, `'any'` or `'nearest'`.
+
+| Export | Returns | What it does |
+|---|---|---|
+| `PutInSeat(who, vehicle, seat, opts?)` | `true, jobId` or `false, why` | Walks them to the door or warps them in. Answers at once; `opts.onEnd(ok, why)` runs once the server sees them seated (or it fails). |
+| `TakeOutOfSeat(who, opts?)` | `true, jobId` or `false, why` | Out by the door or at once. Not in a car: `true` at once. A held person only with `force`. |
+| `HoldInSeat(who, reason, opts?)` | `true` or `false, why` | Keeps them in their current seat until `ReleaseSeatHold` or your resource stops. Reasons stack. |
+| `ReleaseSeatHold(who, reason)` | `true` or `false, why` | Lets go of your hold for `reason`. |
+| `GetSeat(who)` | `{ seat, driver, netId, vehicleId, held }` or `false, why` | Their seat as the server sees it. |
+| `GetSeatHolder(vehicle, seat)` | `{ source?, npc?, entity?, held }` or `false, why` | Who sits there (`'Nobody sits there'`). |
+
+- `PutInSeat` opts: `how` (`'walk'`/`'warp'`), `ifTaken` (`'refuse'`/`'other'`/`'wait'`/`'jack'`), `moving` (`'wait'`/`'warp'`),
+  `pace` (`'walk'`/`'run'`), `elsewhere`, `jackMs`, `warpAfter`, `timeoutMs`, `force`, `onEnd`.
+- `TakeOutOfSeat` opts: `how` (`'walk'`/`'now'`), `moving` (`'wait'`/`'jump'`/`'now'`), `timeoutMs`, `force`, `onEnd`.
+- `HoldInSeat` opts, each on unless `false`: `noExit` (they can't get out), `noJack` (nobody pulls them out),
+  `putBack` (knocked out alive, they are put back), plus `tag`.
+- One job per person: a new job ends the last one (`'Asked for something else'`). A seat asked for by number is claimed
+  while the job runs, so two jobs never take it twice.
+- A player pressing F at a car whose driver is held gets in beside the driver instead of pulling them out.
+
+```lua
+local ok, jobOrWhy = exports.whip_core:PutInSeat(suspect, { netId = carNet }, 1, {
+    how = 'walk', ifTaken = 'other',
+    onEnd = function(done, why) if done then exports.whip_core:HoldInSeat(suspect, 'myres_cuffed') end end,
+})
+```
+
 ## Damage a car keeps
 
 - Owned cars only; `Config.VehicleDamage.remember` (default true) turns it on. Kept: engine and body health, doors torn off, burst/rim tyres. Not kept: dents (deformation).

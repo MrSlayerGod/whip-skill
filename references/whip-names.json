@@ -666,6 +666,12 @@
   "GetScenarios": [
    "server"
   ],
+  "GetSeat": [
+   "server"
+  ],
+  "GetSeatHolder": [
+   "server"
+  ],
   "GetSentinelTruth": [
    "server"
   ],
@@ -883,6 +889,9 @@
   "HoldDoor": [
    "server"
   ],
+  "HoldInSeat": [
+   "server"
+  ],
   "HoldMoney": [
    "server"
   ],
@@ -935,6 +944,9 @@
    "server"
   ],
   "IsComposerOpen": [
+   "client"
+  ],
+  "IsControlBlocked": [
    "client"
   ],
   "IsControllerActive": [
@@ -1147,6 +1159,9 @@
   "PurgeVehicleStat": [
    "server"
   ],
+  "PutInSeat": [
+   "server"
+  ],
   "ReadScreen": [
    "client"
   ],
@@ -1242,6 +1257,9 @@
    "client"
   ],
   "ReleaseRespawn": [
+   "server"
+  ],
+  "ReleaseSeatHold": [
    "server"
   ],
   "ReleaseTag": [
@@ -1595,6 +1613,9 @@
   "SwitchScenario": [
    "server"
   ],
+  "TakeOutOfSeat": [
+   "server"
+  ],
   "TakeScreenshot": [
    "client"
   ],
@@ -1925,7 +1946,6 @@
   "whip_core:client:propertyProbeSaved",
   "whip_core:client:propertyThemeSet",
   "whip_core:client:propertyUpdated",
-  "whip_core:client:pullFromVehicle",
   "whip_core:client:receiveCharacters",
   "whip_core:client:respawnHold",
   "whip_core:client:respawnRefused",
@@ -1933,8 +1953,9 @@
   "whip_core:client:runtimePoint",
   "whip_core:client:runtimePoints",
   "whip_core:client:screenshot",
-  "whip_core:client:seatInVehicle",
-  "whip_core:client:seatMove",
+  "whip_core:client:seatHeldDrivers",
+  "whip_core:client:seatHold",
+  "whip_core:client:seatJob",
   "whip_core:client:serverAsk",
   "whip_core:client:serverAskCancel",
   "whip_core:client:serverProgress",
@@ -2247,6 +2268,7 @@
   "whip_core:server:npcApplied",
   "whip_core:server:npcDied",
   "whip_core:server:npcJob",
+  "whip_core:server:npcSeatHeld",
   "whip_core:server:openContainer",
   "whip_core:server:openInventory",
   "whip_core:server:openPlayerInventory",
@@ -2324,6 +2346,7 @@
   "whip_core:server:saveMyPosition",
   "whip_core:server:screenshot",
   "whip_core:server:seatInVehicle",
+  "whip_core:server:seatJob",
   "whip_core:server:selectCharacter",
   "whip_core:server:setMood",
   "whip_core:server:setVehicleEngine",

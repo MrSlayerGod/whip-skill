@@ -51,7 +51,8 @@ Covers WHIP's player-facing UI exports (toasts, bars, dialogs, skill checks, hin
 ### Notify(text, type?, duration?) — CLIENT
 - `text` string; `type` `'success'|'error'|'info'|'warning'` (default `'info'`); `duration` ms (default `3000`). Doesn't block; several queue.
 - Surface is decided on arrival: the player capsule (bottom left) when free and on screen, else the top-right stack (a UI open, player dead). Bursts queue through the capsule one at a time.
-- A screen that shows notices itself takes them first: the /whip panel's header, the pockets' header (`js/inv-notice.js`), a shop's talk row (`js/shop-talk.js`). The top-right stack (`#ui-notifications`, `renderToStack` in `html/js/ui.js`, styles `css/ui.css` §1) is only the last fallback: max 5, newest at the bottom, sits under objective cards (`--obj-n`). During a load notices wait; a queued one older than 8 s is dropped. Repeats are not merged.
+- A screen that shows notices itself takes them first: the /whip panel's header, the pockets' header (`js/inv-notice.js`), a shop's talk row (`js/shop-talk.js`). The top-right stack (`#ui-notifications`, `renderToStack` in `html/js/ui.js`, styles `css/ui.css` §1) is only the last fallback: max 5, newest at the bottom, 389px wide in CSS (360 px on screen at 1080p), sits under objective cards (`--obj-n`). During a load notices wait; a queued one older than 8 s is dropped.
+- Since 1.6.1 (#106): the same notice again is merged. It shows a count (×2) and its timer starts over, in the capsule, in its place in the queue, or on its stack card. In a burst, each notice gets 1.5 s while another waits; the last one keeps its full time. A notice too long for one line wraps, and the capsule grows upward (the minimap moves up). An `error` shakes the capsule.
 - Top middle is not free: `UI.ShowText` at the top puts its capsule there (`.ui-drawtext-top .dt-cap`, top 36px at the 2560x1440 design). A top-middle notice must sit under it.
 - No return value.
 ```lua
