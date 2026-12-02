@@ -122,5 +122,5 @@ machine; `scripts/install_whip.py` installs without txAdmin, or for txAdmin's "E
 All are in `references/`. Each starts with a Contents list; grep for the section instead of reading the whole
 file.
 
-Built against whip_core `d12235f` (2026-11-14), references updated for v1.4.2 and whip_chat 1.2.0, export and name lists from main `f1fd4fe` (v1.4.2, 2026-11-27). WHIP changes fast: when the code disagrees, the code wins.
+Built against whip_core `d12235f` (2026-11-14), references updated for v1.6.0 and whip_chat 1.2.0, export and name lists from main `12c047e` (v1.6.0, 2026-12-01). WHIP changes fast: when the code disagrees, the code wins.
 Regenerate the name lists with `scripts/export_index.py` and `scripts/whip_names.py`.

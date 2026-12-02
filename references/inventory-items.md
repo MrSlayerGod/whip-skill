@@ -493,7 +493,7 @@ Whether someone else has this character's pockets open (not whether they have th
 Throws an item from one point at another as a player's throw does: a ground item from the moment it leaves `from` (anyone in reach can grab it in the air), on the arc that lands on `target` at that `power` (none: the gentlest that reaches). A player's game flies it: `by` when within 50 m of `from`, else the nearest player who is. It knocks over whoever it hits hard enough for its weight (`Config.ThrowKnockdown`; cash never does). Read its docs.html card for the returns before using it.
 
 ### Item notices (1.3.0)
-`Config.ItemNotices = { enabled = true, removed = true, position = 'right' }`: a box with the item's picture, name and amount whenever a player gains (green) or loses (red) an item, any way (from `whip_core:item:added` / `:removed`). `removed = false` shows gains only; `position` `'right'`, `'left'` or `'bottom'`. A repeat adds to the box still up; at most 5 at once. Don't add your own "you received" toast on top.
+`Config.ItemNotices = { enabled = true, removed = true }`: the item's picture, name and amount whenever a player gains (green) or loses (red) an item, any way (from `whip_core:item:added` / `:removed`). `removed = false` shows gains only. Since 1.6.0 (#116) they show in the hint capsule grid at the bottom, beside the other capsules; `position` is gone. Don't add your own "you received" toast on top.
 
 ### Fixed in 1.3.0
 - A timed use that errors no longer locks that player out of every timed item until a restart.

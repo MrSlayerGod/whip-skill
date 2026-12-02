@@ -602,7 +602,7 @@ WHIP handles death itself:
 - Death screen: counts down `Config.RespawnTime` (10 s), then "Hold E to respawn" (A on pad); hold 1.5 s. H (Y on pad) hides/shows the screen; respawning requires it shown. Theme var `--ui-death-curtain`. `Config.DeathScreen = false` → draw your own from `whip_core:death:screenChanged`; WHIP still counts and reads E.
 - Respawn: client teleports to a random `Config.RespawnLocations` vector4 (fallback Pillbox Hill `360.83, -585.28, 28.83, 250.38`) and sends `whip_core:server:playerRespawned`. Server refuses (client lies back down, `whip_core:client:respawnRefused`) if a respawn hold exists or less than `RespawnTime*1000 - 1000` ms passed since `diedAt`. Accepted: releases any escort holding them, `MarkPlayerAlive(..., 'respawn')`.
 - `MarkPlayerAlive` (every revive and respawn): `isDead = false`, `lifeGen++` (stale death confirmations stand down), all respawn holds dropped, health 200, armour 0, full oxygen, 10 s spawn guard, `whipDead = false`, then (only if they were dead) core hooks and server `whip_core:player:revived { source, charId, how, reason }`.
-- Admin: `/whip_revive <charId>` (console, or in game with `whip.devtools`), `/whip_reviveme` (in game, `whip.devtools`), `/w` Restore and the object viewer. Reasons `'revive:admin'`, `'revive:self'`.
+- Admin: `/revive [id]` (1.6.0; no id: yourself; replaced `/whip_revive` and `/whip_reviveme`), `/w` Restore and the object viewer. Reasons `'revive:admin'`, `'revive:self'`.
 - Default respawn hospitals: Pillbox Hill, Central Los Santos (`341.54, -1395.75, 32.51`), Mount Zonah (`-449.10, -333.17, 34.50`).
 
 ## Death exports and events

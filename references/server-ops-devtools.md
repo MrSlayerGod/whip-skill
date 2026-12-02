@@ -225,7 +225,11 @@ Player commands: `/logout` (to character select, skips the landing screen), `/e 
 - `/tpm`: to your map waypoint, onto the ground there; also Teleport to Waypoint in /w.
 - `/vector2`, `/vector3`, `/vector4`, `/heading` (and `/vec`): copy where you stand.
 - whip_core's admin commands are sent to staff (holders of `whip.devtools`) as chat suggestions when their character loads. A dev command refused because developer mode is off says so.
-- Pending, not in 1.3.0: `/whip_heal <charId>`, `/whip_kill <charId>` and Revive / Heal / Kill in the Player Manager (whip_core PR #76).
+### Staff commands added in 1.6.0 (#113, `server/commands.lua`)
+- `/revive [id]`, `/heal [id]`, `/kill [id]`: no id means yourself. They replaced `/whip_revive`, `/whip_reviveme`, `/whip_heal` and `/whip_kill`, which are gone. `/heal` is for someone who is up; `/kill` refuses anyone of your rank or above. The Player Manager has Revive, Heal and Kill too.
+- `/kick <id> [reason]` (only someone below you), `/freeze <id>` (toggles), `/bring <id>`.
+- `/car <model>` (a temporary car, you in the driver's seat, key in the ignition), `/fix` (the car you sit in), `/dv` (the car you sit in or the nearest within 6 m: an owned car goes to its garage).
+- `/time <hour> [minute]`, `/weather <type>`: for everyone. `/announce <text>`: to every player, in the announcement capsule at the top, with your name.
 
 ## /w quick menu
 
@@ -237,7 +241,7 @@ Arrow keys move, Enter toggles, Esc closes; a tool stays on until switched off (
 | Noclip | Fly, invisible, invincible: WASD, Space/Ctrl, Shift faster. In a vehicle, the vehicle comes along (1.1.0+) |
 | Invisible | Nobody sees you; you see yourself at half opacity |
 | God Mode | No damage, health kept full |
-| Restore Player Cores | Once: revive if down (as `/whip_revive`), then fill health, armour, hunger and thirst (1.1.0; was Restore Health & Armour) |
+| Restore Player Cores | Once: revive if down (as `/revive`), then fill health, armour, hunger and thirst (1.1.0; was Restore Health & Armour) |
 | Reveal Players | Every player as named blip; within 250 m a tag: character name, charId, account name |
 | Kill Me | Once: an ordinary death (Noclip and God Mode off first) |
 | Repair Vehicle | Once: repairs the car you are in |
@@ -852,7 +856,7 @@ Whip.objectViewerOption('mycafe.refuel', {
 - Toggles developer mode as the `/w` switch does, for tools acting for a player (whip_devlink keeps it on across restarts). On only for an account with `whip.devtools`. Logged with the invoking resource as the reason. Returns `true` or `false, 'You do not have dev tools'`.
 
 ### GetCommandAce(name) — SERVER
-- `'whip.devtools'` for whip_core's in-game admin commands (`whip_giveitem`, `whip_revive`, ...), else `nil`. For chat suggestion filtering (whip_chat).
+- `'whip.devtools'` for whip_core's in-game admin commands (`whip_giveitem`, `revive`, ...), else `nil`. For chat suggestion filtering (whip_chat).
 
 ### MeasureFrames(opts?) — CLIENT, WAITS
 - `opts.seconds` 1–30 (default 5). Returns `{ seconds, frames, fps, fpsWorst1, medianMs, worstMs, over33, over50 }`.
