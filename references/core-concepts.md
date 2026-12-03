@@ -489,7 +489,7 @@ Export cost tiers (cheapest first):
 | Models/maps/props | Legacy models must be converted | ship `stream/` (Legacy) and `stream_enhanced/` (used instead when present) |
 | NPCs made at start | an NPC made before any character loads can lose its network id | make NPCs after `whip_core:player:loaded`, or in `Whip.register` once a player is on |
 | Wide DUI | `CreateDui` refuses pages wider than 8192 px | pack atlases into rows |
-| A for loop changes its own variable (`for _, v in … do v = f(v)`) | the latest Enhanced server runs Lua 5.5, where the loop variable is read-only: the whole file fails to load | give the raw value its own name: `for _, raw in … do local v = f(raw)`. Scanner rule W006 |
+| A for loop changes its control variable: the counter of `for i = …` (`i = i + 1`), or the first name of `for k, v in …` (`k = tostring(k)`) | the latest Enhanced server runs Lua 5.5, where the control variable is read-only (manual 5.5 §3.3.5): the whole file fails to load. `v` and the names after it may still change | give the raw value its own name: `for raw, v in … do local k = tostring(raw)`. Scanner rule W006 |
 | A `nil` before another value across resources (export calls, `Trigger*Event`, export answers) | every value after the `nil` is dropped | pass `false` for a skipped value: since whip_core 1.6.2 every WHIP export reads `false` as not given. Answer `false, why`, never `nil, why`. Scanner rule W007 |
 | Anything else | | `exports.whip_core:GetPlatform()` → `'legacy'|'enhanced'` (both sides) |
 

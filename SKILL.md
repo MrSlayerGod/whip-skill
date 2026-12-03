@@ -24,8 +24,9 @@ this skill's references or WHIP's source.
   - W071 flags an event WHIP doesn't fire.
   - W072 flags an option key the call does not read.
   - W005 flags Lua blocks that don't balance (a stray or missing `end`): the file won't load at all.
-  - W006 flags a for loop that changes its own loop variable. The latest FiveM Enhanced server runs Lua 5.5, where
-    that file won't load.
+  - W006 flags a for loop that changes its control variable: the counter of `for i = …`, or the FIRST name of
+    `for k, v in …` (`v` and later names may change). The latest FiveM Enhanced server runs Lua 5.5, where that file
+    won't load.
   - W007 flags a `nil` before another value in an export call or a `Trigger*Event`, and an export that answers
     `nil, why`. On Enhanced, every value after the `nil` is lost. Pass `false` instead (needs whip_core 1.6.2+).
   - From Git Bash, pass a drive path with forward slashes (`"D:/.../[local]/myres"`). Two forms fail with

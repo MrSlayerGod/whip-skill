@@ -368,8 +368,10 @@ _FOR_HEAD = re.compile(r'\bfor\s+([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*(?:=|\
 
 
 def loop_var_writes(text):
-    """W006: a for loop that assigns its own control variable. Lua 5.5 (the latest FiveM Enhanced server) makes it
-    read-only: the file does not compile. Names shadowed inside the loop (a local, a parameter, an inner for) are skipped."""
+    """W006: a for loop that assigns its control variable. Lua 5.5 (the latest FiveM Enhanced server) makes it
+    read-only (const), so the file does not compile. The control variable is the numeric for's variable and the FIRST
+    variable of a generic for (manual 5.5, section 3.3.5); the generic for's other variables stay assignable.
+    Names shadowed inside the loop (a local, a parameter, an inner for) are skipped."""
     code, out = blank_noise(text), []
     for m in _FOR_HEAD.finditer(code):
         do = re.compile(r'\bdo\b').search(code, m.end())
@@ -379,7 +381,7 @@ def loop_var_writes(text):
         if end < 0:
             continue
         body = code[do.end():end]
-        for n in (x.strip() for x in m.group(1).split(',')):
+        for n in [m.group(1).split(',')[0].strip()]:
             if n == '_' or re.search(r'\blocal\b[^=\n]*\b' + n + r'\b|\bfunction\b[^(\n]*\([^)]*\b' + n
                                      + r'\b|\bfor\s+[\w\s,]*\b' + n + r'\b', body):
                 continue
