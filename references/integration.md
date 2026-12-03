@@ -205,3 +205,22 @@ an item or money change; keys are `charId`, never citizenid/identifier/server id
 - [ ] Do own NUI pages ask for the screen (`SetScreenOpen`) and use WHIP's tokens?
 - [ ] Does a whip_core restart, a logout mid-action and a resource stop all clean up (Whip.register, `IsSessionCurrent`, tags)?
 - [ ] Does `whip_scan.py` report nothing above LOW?
+
+## One resource for WHIP and other frameworks (pure-delivery 1.1.0, 2026-12-04; tested outside the game only)
+
+Without `dependency 'whip_core'` the manifest cannot list `@whip_core/lib/satellite.lua`. Load it at run time in a
+shared script after `config.lua`:
+
+- `GetResourceState('whip_core')` is `started` or `starting`, then `load(LoadResourceFile('whip_core',
+  'lib/satellite.lua'), '@@whip_core/lib/satellite.lua', 't')()`. Keep that chunk name: satellite.lua's own loop naming
+  looks for `lib/satellite.lua`. The file only adds event handlers at load, so `Whip.register` at file scope hears the
+  announcement that follows the resource's own start.
+- It works on the client too when the server ensures it after whip_core: the server sends resources in start order
+  (`GetConfigurationMethod.cpp`, `g_resourceStartOrder`) and the client starts them in that order.
+- whip_core restarting no longer restarts the resource: clear sessions, NPC, point and blip ids in `Whip.onCoreLost`
+  on both sides.
+- Call through `Whip.core:` everywhere; `exports.whip_core:` throws while whip_core is stopped.
+- WHIP-only files start with `if not IsWhip then return end`. `whip_scan.py` then reports the other frameworks' code
+  (P0xx) and W002: expected.
+- `whip_core:shop:purchased` fires for every shop, player-owned ones too. Never refund its `price` without a cap
+  against your own listed price: a player's own shop turns that into free money.

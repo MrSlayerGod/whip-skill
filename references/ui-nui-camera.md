@@ -860,6 +860,17 @@ Page side (all files are served cross-resource from `https://cfx-nui-whip_core/.
   1.4 to 7.5.
 - Don't import `pause-map.js` into another page: it pulls `pad-cursor.js`, `utils.js` and the router with side effects.
 
+### What a script author should know about WHIP's map (whip_core 1.6.2, read in the code)
+
+- **Map detail** is a whip_core setting: `map.detail` in the Minimap group. It can be Medium (the default), High or
+  Classic. Medium and High draw GTA's real building shapes and use more GPU memory; Classic is lighter and less detailed
+  (`client/minimap.lua`).
+- **A blip's GPS route only shows when the player has no waypoint.** WHIP's minimap draws the waypoint's route first, and
+  a route set with `SetBlipRoute` only when there is no waypoint (`client/minimap.lua`, the route read in its data loop).
+- **Waypoints are cleared at logout and when the character screen opens** (`WhipClearWaypoint` in `client/blips.lua`,
+  called from the `whip_core:player:logout` handler and from `client/charselect.lua`). Don't count on a waypoint
+  surviving a character switch.
+
 ---
 
 ## Browser capabilities and test tools
