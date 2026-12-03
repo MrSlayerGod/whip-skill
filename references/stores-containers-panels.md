@@ -124,7 +124,7 @@ if not it or it.item ~= 'alcohol' then return end
 - For a player's reward use `AddItem` (drops at their feet when full) — see inventory-items.md.
 
 ```lua
-exports.whip_core:StoreGive({ kind = 'vehicle', id = vanId, sub = 'trunk' }, 'delivery_package', 20, nil, 'delivery shift')
+exports.whip_core:StoreGive({ kind = 'vehicle', id = vanId, sub = 'trunk' }, 'delivery_package', 20, false, 'delivery shift')
 ```
 
 ### StoreTake(addr, amount?, opts?) — SERVER, WAITS

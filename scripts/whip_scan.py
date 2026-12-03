@@ -345,6 +345,99 @@ def block_problem(text):
     return None
 
 
+_NOISE = re.compile(r'--\[(=*)\[.*?\]\1\]|--[^\n]*|\[(=*)\[.*?\]\2\]|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
+_OPEN_CLOSE = re.compile(r'\b(function|if|do|repeat|end|until)\b')
+
+
+def blank_noise(text):
+    """Comments and strings as spaces (newlines kept), so positions and line numbers still match the file."""
+    return _NOISE.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
+
+
+def block_end(code, pos):
+    """Index of the `end`/`until` closing the block whose opener ends just before pos, or -1."""
+    depth = 1
+    for m in _OPEN_CLOSE.finditer(code, pos):
+        depth += 1 if m.group(1) in ('function', 'if', 'do', 'repeat') else -1
+        if depth == 0:
+            return m.start()
+    return -1
+
+
+_FOR_HEAD = re.compile(r'\bfor\s+([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*(?:=|\bin\b)')
+
+
+def loop_var_writes(text):
+    """W006: a for loop that assigns its own control variable. Lua 5.5 (the latest FiveM Enhanced server) makes it
+    read-only: the file does not compile. Names shadowed inside the loop (a local, a parameter, an inner for) are skipped."""
+    code, out = blank_noise(text), []
+    for m in _FOR_HEAD.finditer(code):
+        do = re.compile(r'\bdo\b').search(code, m.end())
+        if not do:
+            continue
+        end = block_end(code, do.end())
+        if end < 0:
+            continue
+        body = code[do.end():end]
+        for n in (x.strip() for x in m.group(1).split(',')):
+            if n == '_' or re.search(r'\blocal\b[^=\n]*\b' + n + r'\b|\bfunction\b[^(\n]*\([^)]*\b' + n
+                                     + r'\b|\bfor\s+[\w\s,]*\b' + n + r'\b', body):
+                continue
+            for a in re.finditer(r'(?<![\w.:\]])' + n + r'\s*=(?!=)', body):
+                if body[:a.start()].rstrip()[-1:] in ('{', ','):
+                    continue
+                out.append((line_of(code, do.end() + a.start()), n))
+                break
+    return out
+
+
+_CROSS_CALL = re.compile(r'\b(?:exports\s*(?:\.\s*[\w-]+|\[[^\]\n]*\])\s*:\s*\w+|TriggerClientEvent|TriggerServerEvent'
+                         r'|TriggerEvent|TriggerLatentClientEvent|TriggerLatentServerEvent)\s*\(')
+
+
+def top_args(code, paren):
+    end = match_close(code, paren)
+    if end < 0:
+        return []
+    args, depth, start = [], 0, paren + 1
+    for i in range(paren + 1, end):
+        c = code[i]
+        if c in '({[':
+            depth += 1
+        elif c in ')}]':
+            depth -= 1
+        elif c == ',' and depth == 0:
+            args.append(code[start:i])
+            start = i + 1
+    args.append(code[start:end])
+    return [a.strip() for a in args]
+
+
+def nil_gaps(text):
+    """W007: values after a nil are dropped across resources on the latest FiveM Enhanced server (exports, events,
+    answers). Finds a literal nil before another argument of an export call or a Trigger*Event, and an export that
+    answers `nil, x`."""
+    code, out = blank_noise(text), []
+    for m in _CROSS_CALL.finditer(code):
+        args = top_args(code, m.end() - 1)
+        if any(a == 'nil' for a in args[:-1]):
+            out.append((line_of(code, m.start()), 'a `nil` before another value in this call'))
+    bodies = []
+    for m in re.finditer(r'\bexports\s*\([^,()\n]*,\s*function\b', code):
+        bodies.append((m.end(), block_end(code, m.end())))
+    for m in re.finditer(r'\bexports\s*\([^,()\n]*,\s*([A-Za-z_][\w.]*)\s*\)', code):
+        f = re.search(r'\bfunction\s+' + re.escape(m.group(1)) + r'\s*\(|\b' + re.escape(m.group(1))
+                      + r'\s*=\s*function\s*\(', code)
+        if f:
+            bodies.append((f.end(), block_end(code, f.end())))
+    for start, end in bodies:
+        if end < 0:
+            continue
+        for r in re.finditer(r'\breturn\s+nil\s*,', code[start:end]):
+            out.append((line_of(code, start + r.start()), 'an export answers `nil, ...`'))
+    return out
+
+
 class Scan:
     def __init__(self, root, mode, min_sev):
         self.root, self.mode, self.min = root, mode, SEVERITIES.index(min_sev)
@@ -393,6 +486,20 @@ class Scan:
                              f'Lua blocks do not balance: {bad[1]}. The file will not load',
                              'Find the stray or missing `end`/`until` near that line (removing a function often leaves its `end`)',
                              'core-concepts.md')
+                    continue
+                rel = os.path.relpath(p, self.root)
+                for line, n in loop_var_writes(raw):
+                    self.add('W006', 'HIGH', rel, line,
+                             f'The loop assigns its own control variable `{n}`: on the latest FiveM Enhanced server '
+                             '(Lua 5.5) the file will not load',
+                             f'Copy it into a local first (`local {n}2 = {n}`) and change that, or use a while loop',
+                             'core-concepts.md')
+                for line, what in nil_gaps(raw):
+                    self.add('W007', 'MEDIUM', rel, line,
+                             f'{what}: on the latest FiveM Enhanced server every value after a nil is dropped '
+                             'across resources',
+                             'Pass `false` for a skipped value (WHIP reads it as not given), and answer `false, why` '
+                             'from an export, never `nil, why`', 'core-concepts.md')
             uses_whip = ('whip_core' in manifest) or any('exports.whip_core' in t or 'Whip.' in t for t in texts.values())
             if name.startswith('whip_') and name in ('whip_core',):
                 continue  # the framework itself

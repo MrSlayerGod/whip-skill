@@ -417,7 +417,7 @@ local done, reason = exports.whip_core:Progress(source, { label = 'Brewing...', 
     near = { coords = Config.Counter, range = 3.0 } })
 if not done then return false, reason end
 if not exports.whip_core:IsSessionCurrent(source, player.session) then return end
-local given, why = exports.whip_core:AddItem(source, 'mycafe_coffee', 1, nil, 'brewed')
+local given, why = exports.whip_core:AddItem(source, 'mycafe_coffee', 1, false, 'brewed')
 if not given then return false, why end
 ```
 

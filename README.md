@@ -28,7 +28,7 @@ ESX and ox_core. This skill gives Claude the framework's complete API surface an
 - **review and debug** WHIP resources, and install and run WHIP servers.
 
 > [!NOTE]
-> Matches whip_core 1.6.1 (2026-12-02). WHIP changes fast: when the code disagrees with the skill, the code wins, and the skill tells you when a newer version is out.
+> Matches whip_core 1.6.2 (2026-12-03). WHIP changes fast: when the code disagrees with the skill, the code wins, and the skill tells you when a newer version is out.
 
 ## Install
 

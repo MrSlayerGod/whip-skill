@@ -24,6 +24,10 @@ this skill's references or WHIP's source.
   - W071 flags an event WHIP doesn't fire.
   - W072 flags an option key the call does not read.
   - W005 flags Lua blocks that don't balance (a stray or missing `end`): the file won't load at all.
+  - W006 flags a for loop that changes its own loop variable. The latest FiveM Enhanced server runs Lua 5.5, where
+    that file won't load.
+  - W007 flags a `nil` before another value in an export call or a `Trigger*Event`, and an export that answers
+    `nil, why`. On Enhanced, every value after the `nil` is lost. Pass `false` instead (needs whip_core 1.6.2+).
   - From Git Bash, pass a drive path with forward slashes (`"D:/.../[local]/myres"`). Two forms fail with
     "give a resource folder": an MSYS path (`/d/...`) with `[brackets]`, and a backslash path built from a
     shell variable.
@@ -123,5 +127,5 @@ machine; `scripts/install_whip.py` installs without txAdmin, or for txAdmin's "E
 All are in `references/`. Each starts with a Contents list; grep for the section instead of reading the whole
 file.
 
-Built against whip_core `d12235f` (2026-11-14), references updated for v1.6.1 and whip_chat 1.2.0, export and name lists from tag `v1.6.1` (`c837ed8`, 2026-12-02). WHIP changes fast: when the code disagrees, the code wins.
+Built against whip_core `d12235f` (2026-11-14), references updated for v1.6.2 and whip_chat 1.2.0, export and name lists from tag `v1.6.2` (2026-12-03). WHIP changes fast: when the code disagrees, the code wins.
 Regenerate the name lists with `scripts/export_index.py` and `scripts/whip_names.py`.

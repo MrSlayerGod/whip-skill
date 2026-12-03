@@ -480,7 +480,7 @@ Whip.register(function()
                if DoesEntityExist(veh) then return GetEntityCoords(veh) end
              end, range = 6.0 },
   }, function(source, player, netId)
-    if not exports.whip_core:RemoveItem(source, 'repair_kit', 1, nil, { reason = 'repair' }) then
+    if not exports.whip_core:RemoveItem(source, 'repair_kit', 1, false, { reason = 'repair' }) then
       return false, 'No repair kit!'                      -- shown to the player, logged as refused
     end
     TriggerClientEvent('mechanic:client:repair', source, netId)  -- client: TakeVehicleControl({ entity = veh }) then SetVehicleEngineHealth
@@ -552,7 +552,7 @@ end)
 ```
 
 ### Another WHIP resource, and `Whip.core` after a wait
-With `dependency 'whip_gunny'`: charge, `exports.whip_gunny:GiveWeapon(source, 'gunny_pistol', nil, 'Pistol purchase')`; on failure `Whip.core:RefundPlayer(receipt)`; then `exports.whip_gunny:GiveMagazine(source, 'gunny_mag_pistol', 12, reason)` and `Whip.core:AddItem(source, 'ammo_9mm', 24, nil, reason)`. Once something has waited (GiveWeapon goes through AddItem), call whip_core via `Whip.core`, which returns even if whip_core stops meanwhile.
+With `dependency 'whip_gunny'`: charge, `exports.whip_gunny:GiveWeapon(source, 'gunny_pistol', false, 'Pistol purchase')`; on failure `Whip.core:RefundPlayer(receipt)`; then `exports.whip_gunny:GiveMagazine(source, 'gunny_mag_pistol', 12, reason)` and `Whip.core:AddItem(source, 'ammo_9mm', 24, false, reason)`. Once something has waited (GiveWeapon goes through AddItem), call whip_core via `Whip.core`, which returns even if whip_core stops meanwhile.
 
 ## Gotchas
 

@@ -559,7 +559,7 @@ Gates: in-game, dev access, nothing else running. Snapshots the inventory. Loops
 
 | System | Every N ticks | Does |
 |---|---|---|
-| Inventory | 3 | `AddItem(source,'food',3,nil,{reason='_endurance',noDrop=true})` then `RemoveItem` |
+| Inventory | 3 | `AddItem(source,'food',3, false, {reason='_endurance',noDrop=true})` then `RemoveItem` |
 | Ground | 5 | `CreateGroundItem('food',1,…)`, `GetGroundItemsNearby(…,50)`, `DeleteGroundItem` |
 | Bank | 5 | creates `_endurance_account` once (`CreateBankAccount(source, '_endurance_account', { type = 'personal' })`), `BankDeposit`/`BankWithdraw` 100 with `source` as actor |
 | Callback | 2 | `GetPlayer`, `GetItemCount(source,'food')` type check |

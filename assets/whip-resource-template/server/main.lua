@@ -47,7 +47,7 @@ end)
 -- whip.devtools with developer mode on.
 Whip.command('myres_give', { dev = true }, function(source, args)
     local target = tonumber(args[1]) or source
-    local ok, why = Whip.core:AddItem(target, ITEM, 1, nil, 'admin command')
+    local ok, why = Whip.core:AddItem(target, ITEM, 1, false, 'admin command')
     if not ok and source > 0 then Whip.core:NotifyPlayer(source, why, 'error') end
 end)
 

@@ -8,7 +8,7 @@ description 'A WHIP resource'
 version '1.0.0'
 
 dependency 'whip_core'      -- starts whip_core first; a whip_core restart restarts this resource too
-whip_requires '1.0'         -- the setup report flags an older whip_core
+whip_requires '1.6.2'       -- the setup report flags an older whip_core (false as a skipped value needs 1.6.2)
 -- whip_updates 'you/myres' -- tell server owners when your GitHub repository has a newer release
 
 shared_scripts {

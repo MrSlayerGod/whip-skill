@@ -218,9 +218,9 @@ Gives an item: pockets in `PlayerContainers` order, else dropped at feet (see Gi
 - No metadata and a generator: generator runs with `ctx = { source, charId, reason = 'given' }`. A dropped give of at most one slot's worth gets its metadata made for the recipient; a bigger bare pile gets it per slot at pickup (for the finder).
 - `'ground'` counts as given: `if not where then` never refunds an existing item. `whip_core:item:added` does not fire for a ground drop.
 ```lua
-local where, err = exports.whip_core:AddItem(source, 'drink', 2, nil, 'quest reward')
+local where, err = exports.whip_core:AddItem(source, 'drink', 2, false, 'quest reward')
 if not where then print('nothing was given: ' .. err) end
-exports.whip_core:AddItem(source, 'cash', 100, nil, { pocket = 'accessory', noDrop = true })
+exports.whip_core:AddItem(source, 'cash', 100, false, { pocket = 'accessory', noDrop = true })
 ```
 
 ### RemoveItem(source, item, amount?, metadata?, opts?) — SERVER, WAITS
