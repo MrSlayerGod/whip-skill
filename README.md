@@ -1,4 +1,22 @@
-# fivem-whip: a Claude skill for the WHIP FiveM framework
+<p align="center">
+  <a href="https://purefx.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/purefx-whip-dark.svg">
+      <img alt="PureFX, works with WHIP" src="docs/brand/purefx-whip-light.svg" width="420">
+    </picture>
+  </a>
+</p>
+
+<h3 align="center">fivem-whip</h3>
+<p align="center"><b>A Claude skill for the WHIP FiveM framework: port, build and review WHIP scripts.</b></p>
+
+<p align="center">
+  <a href="#install"><img alt="Install" src="https://img.shields.io/badge/Install-steps-ff7aa8?style=for-the-badge&labelColor=0a0a0b"></a>
+  <a href="https://discord.purefx.dev"><img alt="Discord: help and updates" src="https://img.shields.io/badge/Discord-help-ff7aa8?style=for-the-badge&logo=discord&logoColor=white&labelColor=0a0a0b"></a>
+  <a href="https://purefx.dev"><img alt="More scripts: purefx.dev" src="https://img.shields.io/badge/More_scripts-purefx.dev-ff7aa8?style=for-the-badge&labelColor=0a0a0b"></a>
+</p>
+
+<p align="center"><sub>Free · MIT<br>Not affiliated with <a href="https://whipfx.net">WHIP</a> or WHIPFX; not official.</sub></p>
 
 WHIP (whipfx.net, github.com/WHIPFX) is a FiveM framework released in November 2026. It replaces QBCore, Qbox,
 ESX and ox_core. This skill gives Claude the framework's complete API surface and its rules, so it can:
@@ -8,6 +26,9 @@ ESX and ox_core. This skill gives Claude the framework's complete API surface an
   call for call;
 - **build** new WHIP resources;
 - **review and debug** WHIP resources, and install and run WHIP servers.
+
+> [!NOTE]
+> Matches whip_core 1.6.1 (2026-12-02). WHIP changes fast: when the code disagrees with the skill, the code wins, and the skill tells you when a newer version is out.
 
 ## Install
 
@@ -21,7 +42,7 @@ The skill checks for a newer version of itself at the start of a session (`scrip
 compares `VERSION` with GitHub and tells you). To update a clone: `git -C ~/.claude/skills/fivem-whip pull`. The scripts
 need Python 3.9+ (standard library only).
 
-Not affiliated with WHIP or WHIPFX. MIT licence (see `LICENSE`).
+MIT licence (see `LICENSE`).
 
 ## Inside
 
@@ -89,3 +110,10 @@ template is original. Regenerate `export-index.md` after a WHIP update.
 
 When you publish a change, raise `VERSION` (year.month.day, or add `.1` for a second release that day) so
 older copies see it.
+
+---
+
+<p align="center">
+  <sub>Free, by <a href="https://purefx.dev">PureFX</a>. Made by fozen. More scripts at <a href="https://purefx.dev">purefx.dev</a> · help at <a href="https://discord.purefx.dev">discord.purefx.dev</a></sub><br>
+  <sub>PureFX is not affiliated with, approved, sponsored or endorsed by Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA V are their trademarks.</sub>
+</p>
